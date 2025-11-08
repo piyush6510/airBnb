@@ -1,4 +1,4 @@
-package com.codingshuttele.project.airBnbApp.DTO;
+package com.codingshuttele.project.airBnbApp.dto;
 
 import java.math.BigDecimal;
 

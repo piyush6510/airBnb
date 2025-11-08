@@ -1,4 +1,4 @@
-package com.codingshuttele.project.airBnbApp.Entity;
+package com.codingshuttele.project.airBnbApp.entities;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

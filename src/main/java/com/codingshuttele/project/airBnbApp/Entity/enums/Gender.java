@@ -1,4 +1,4 @@
-package com.codingshuttele.project.airBnbApp.Entity.Enums;
+package com.codingshuttele.project.airBnbApp.Entity.enums;
 
 public enum Gender {
 	    MALE,

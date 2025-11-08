@@ -1,4 +1,4 @@
-package com.codingshuttele.project.airBnbApp.Entity;
+package com.codingshuttele.project.airBnbApp.entities;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -7,7 +7,7 @@ import java.util.Set;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import com.codingshuttele.project.airBnbApp.Entity.Enums.BookingStatus;
+import com.codingshuttele.project.airBnbApp.Entity.enums.BookingStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
