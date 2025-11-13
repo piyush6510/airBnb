@@ -2,22 +2,24 @@ package com.codingshuttele.project.airBnbApp.service;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.codingshuttele.project.airBnbApp.dto.HotelDto;
 import com.codingshuttele.project.airBnbApp.entities.Hotel;
+import com.codingshuttele.project.airBnbApp.entities.Room;
 import com.codingshuttele.project.airBnbApp.exception.ResourceNotFoundException;
 import com.codingshuttele.project.airBnbApp.repository.HotelRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 @Service
-@Slf4j
 @RequiredArgsConstructor
+@Slf4j
 public class HotelServiceImpl implements HotelService  {
 	
 	private final HotelRepository hotelRepository ;
 	private final ModelMapper modelMapper;
-	
+	private final InventoryService inventoryService;
 	@Override
 	public HotelDto createNewHotel(HotelDto hotelDto) {
 		log.info("Creting a new hotel with name :{}", hotelDto.getName());
@@ -46,11 +48,30 @@ public class HotelServiceImpl implements HotelService  {
 	}
 
 	@Override
+	@Transactional
 	public void deleteHotelById(Long id) {
-		boolean exists=hotelRepository.existsById(id);
-		if(!exists)throw new ResourceNotFoundException("Hotel Not found with Id"+id);
+		Hotel hotel=hotelRepository
+				.findById(id)
+				.orElseThrow(()->new ResourceNotFoundException("Hotel Not Found With Id "+id));
 		hotelRepository.deleteById(id);
-		//TODO: delete the future inventories for this hotel
+		for(Room room:hotel.getRooms())
+		{
+			inventoryService.deleteFutureInventories(room);
+		}
+	}
+
+	@Override
+	@Transactional
+	public void activateHotelById(Long id) {
+		log.info("Activate Hotel  with Id :{}",id);
+		Hotel hotel=hotelRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Hotel Not Found With Id "+id));
+		hotel.setActive(true);
+		hotelRepository.save(hotel);
+		//assuming do it once
+		for(Room room:hotel.getRooms())
+		{
+			inventoryService.initializeRoomForAYear(room);
+		}
 	}
 	
      

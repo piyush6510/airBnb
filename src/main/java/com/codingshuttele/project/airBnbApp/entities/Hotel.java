@@ -1,6 +1,7 @@
 package com.codingshuttele.project.airBnbApp.entities;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -43,5 +44,8 @@ import lombok.Setter;
 	    private Boolean active;
 
 		@ManyToOne
-	    private User user;
+	    private User owner;
+		
+		@OneToMany(mappedBy = "hotel")
+		private List<Room> rooms;
 }
